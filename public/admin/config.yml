@@ -1,0 +1,79 @@
+backend:
+  name: github
+  repo: your-username/your-repo-name # User will need to update this
+  branch: main
+
+media_folder: "public/images"
+public_folder: "/images"
+
+collections:
+  - name: "pages"
+    label: "Service Pages"
+    folder: "content/pages"
+    create: true
+    slug: "{{slug}}"
+    fields:
+      - { label: "Title", name: "title", widget: "string" }
+      - { label: "Description", name: "description", widget: "text" }
+      - { label: "Service Type", name: "serviceType", widget: "string", default: "Service" }
+      - { label: "Slug", name: "slug", widget: "string" }
+      - { label: "Meta Title", name: "metaTitle", widget: "string" }
+      - { label: "Meta Description", name: "metaDescription", widget: "text" }
+      - { label: "Featured Image", name: "image", widget: "image", required: false }
+      - { label: "Hero Title", name: "heroTitle", widget: "string" }
+      - { label: "Hero Subtitle", name: "heroSubtitle", widget: "text" }
+      - { label: "Hero CTA Primary", name: "heroCTAPrimary", widget: "string" }
+      - { label: "Hero CTA Secondary", name: "heroCTASecondary", widget: "string" }
+      - { label: "Problem Title", name: "problemTitle", widget: "string" }
+      - { label: "Problem Body", name: "problemBody", widget: "text" }
+      - { label: "Pain Points", name: "painPoints", widget: "list", field: { label: "Point", name: "point", widget: "string" } }
+      - { label: "Solution Title", name: "solutionTitle", widget: "string" }
+      - { label: "Solution Body", name: "solutionBody", widget: "text" }
+      - { label: "Steps Title", name: "stepsTitle", widget: "string" }
+      - { label: "Steps", name: "steps", widget: "list", fields: [
+          { label: "Title", name: "title", widget: "string" },
+          { label: "Description", name: "description", widget: "text" }
+        ]}
+      - { label: "Benefits Title", name: "benefitsTitle", widget: "string" }
+      - { label: "Benefits", name: "benefits", widget: "list", fields: [
+          { label: "Title", name: "title", widget: "string" },
+          { label: "Description", name: "description", widget: "text" }
+        ]}
+      - { label: "Comparison Title", name: "comparisonTitle", widget: "string" }
+      - { label: "Comparison", name: "comparison", widget: "object", fields: [
+          { label: "Without", name: "without", widget: "list", field: { label: "Item", name: "item", widget: "string" } },
+          { label: "With", name: "with", widget: "list", field: { label: "Item", name: "item", widget: "string" } }
+        ]}
+      - { label: "Stats", name: "stats", widget: "list", fields: [
+          { label: "Label", name: "label", widget: "string" },
+          { label: "Value", name: "value", widget: "string" }
+        ]}
+      - { label: "Testimonials", name: "testimonials", widget: "list", fields: [
+          { label: "Quote", name: "quote", widget: "text" },
+          { label: "Author", name: "author", widget: "string" },
+          { label: "Role", name: "role", widget: "string" }
+        ]}
+      - { label: "Use Cases Title", name: "useCasesTitle", widget: "string" }
+      - { label: "Use Cases", name: "useCases", widget: "list", field: { label: "Case", name: "case", widget: "string" } }
+      - { label: "Final CTA Title", name: "finalCTATitle", widget: "string" }
+      - { label: "Final CTA Body", name: "finalCTABody", widget: "text" }
+      - { label: "Final CTA Primary", name: "finalCTAPrimary", widget: "string" }
+      - { label: "Final CTA Secondary", name: "finalCTASecondary", widget: "string" }
+      - { label: "Urgency Line", name: "urgencyLine", widget: "string" }
+      - { label: "Body", name: "body", widget: "markdown" }
+      - { label: "FAQ", name: "faq", widget: "list", fields: [
+          { label: "Question", name: "question", widget: "string" },
+          { label: "Answer", name: "answer", widget: "text" }
+        ]}
+
+  - name: "blog"
+    label: "Blog Posts"
+    folder: "content/blog"
+    create: true
+    slug: "{{year}}-{{month}}-{{day}}-{{slug}}"
+    fields:
+      - { label: "Title", name: "title", widget: "string" }
+      - { label: "Publish Date", name: "date", widget: "datetime" }
+      - { label: "Description", name: "description", widget: "text" }
+      - { label: "Body", name: "body", widget: "markdown" }
+      - { label: "Featured Image", name: "image", widget: "image", required: false }
