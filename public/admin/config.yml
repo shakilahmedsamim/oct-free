@@ -1,6 +1,6 @@
 backend:
   name: github
-  repo: your-username/your-repo-name # User will need to update this
+  repo: shakilahmedsamim/oct-free # User will need to update this
   branch: main
 
 media_folder: "public/images"
